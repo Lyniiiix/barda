@@ -227,7 +227,8 @@ claude mcp add --transport http barda https://barda.example.com/api/mcp \
 | `objet_ajouter` · `objet_modifier` | création et modification partielle |
 | `objet_ranger` · `stock_ajuster` · `stock_reappro` | changer de lot, décompter, racheter |
 | `objet_document_lier` · `a_racheter_lister` | notices et liste de courses |
-| `lot_creer` · `projet_creer` | nouveaux contenants et projets |
+| `lot_creer` · `lot_modifier` | nouveau contenant, ou changer le nom, le type, l'emplacement ou la description d'un lot |
+| `projet_creer` | nouveaux projets |
 
 **Aucun outil ne supprime.** Un modèle peut se tromper de code, et un objet effacé ne se retrouve
 pas. Les écritures passent par `src/lib/mutations.ts`, exactement le même code que les formulaires.

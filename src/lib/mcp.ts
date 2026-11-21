@@ -2,6 +2,7 @@ import "server-only";
 import * as q from "./queries";
 import * as m from "./mutations";
 import * as docs from "./docs";
+import { LOT_KINDS } from "./constants";
 
 /**
  * Outils exposés à Claude. Volontairement sans suppression : un modèle peut se
@@ -319,6 +320,49 @@ export const TOOLS: Tool[] = [
         name: a.nom, kind: a.type, place: a.ou, description: a.description,
       });
       return { code, message: `Lot créé sous le code ${code}.` };
+    },
+  },
+  {
+    name: "lot_modifier",
+    description:
+      "Modifie un lot. Seuls les champs fournis changent ; les autres sont laissés tels quels. " +
+      "Une chaîne vide efface le type, l'emplacement ou la description ; le nom, lui, ne s'efface pas.",
+    inputSchema: obj({
+      code: str("Code du lot (L…)."),
+      nom: str("Nouveau nom du lot."),
+      type: str(`${LOT_KINDS.join(", ")}, ou chaîne vide pour aucun.`),
+      ou: str("Où il se trouve : coffre, garage, portable…"),
+      description: str("Signes distinctifs, pour le reconnaître."),
+    }, ["code"]),
+    handler: (a) => {
+      const code = String(a.code).toUpperCase();
+      if (!q.getLotByCode(code)) return { erreur: `Aucun lot avec le code ${a.code}.` };
+      if ([a.nom, a.type, a.ou, a.description].every((v) => v === undefined)) {
+        return { erreur: "Rien à modifier : fournir au moins nom, type, ou ou description." };
+      }
+
+      // Le type est une liste fermée (celle du formulaire) : « sac » devient « Sac ».
+      let kind: string | undefined;
+      if (a.type !== undefined) {
+        const t = String(a.type).trim().toLocaleLowerCase("fr");
+        kind = t ? LOT_KINDS.find((k) => k.toLocaleLowerCase("fr") === t) : "";
+        if (kind === undefined) {
+          return { erreur: `Type inconnu : ${a.type}. Types possibles : ${LOT_KINDS.join(", ")}.` };
+        }
+      }
+
+      const text = (v: unknown) => (v === undefined ? undefined : String(v).trim());
+      m.updateLot(code, {
+        name: text(a.nom), kind, place: text(a.ou), description: text(a.description),
+      });
+      const l = q.getLotByCode(code)!;
+      return {
+        message: "Lot mis à jour.",
+        lot: {
+          code: l.code, nom: l.name, type: l.kind || undefined, ou: l.place || undefined,
+          description: l.description || undefined, objets: l.n_items,
+        },
+      };
     },
   },
   {
