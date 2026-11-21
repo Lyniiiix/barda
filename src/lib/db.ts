@@ -54,7 +54,12 @@ CREATE TABLE IF NOT EXISTS items (
   photo       TEXT    NOT NULL DEFAULT '',
   -- Crédit de l'auteur : Unsplash l'exige, et ça dit d'où vient l'image.
   photo_credit TEXT   NOT NULL DEFAULT '',
-  lot_id      INTEGER REFERENCES lots(id) ON DELETE SET NULL,
+  -- 'photo' : l'objet réel, pris depuis l'app ; 'illustration' : une image trouvée
+  -- (adresse, suggestion, MCP), signalée comme telle. Vide : photo d'avant ce champ.
+  photo_origin TEXT   NOT NULL DEFAULT '',
+  -- Adresse d'où vient une illustration, pour savoir la retrouver.
+  photo_source TEXT   NOT NULL DEFAULT '',
+  lot_id     INTEGER REFERENCES lots(id) ON DELETE SET NULL,
   created_at  TEXT    NOT NULL,
   updated_at  TEXT    NOT NULL
 );
@@ -128,6 +133,8 @@ function migrate(db: DatabaseSync) {
   if (!itemCols.includes("min_qty")) db.exec("ALTER TABLE items ADD COLUMN min_qty REAL NOT NULL DEFAULT 0");
   if (!itemCols.includes("photo")) db.exec("ALTER TABLE items ADD COLUMN photo TEXT NOT NULL DEFAULT ''");
   if (!itemCols.includes("photo_credit")) db.exec("ALTER TABLE items ADD COLUMN photo_credit TEXT NOT NULL DEFAULT ''");
+  if (!itemCols.includes("photo_origin")) db.exec("ALTER TABLE items ADD COLUMN photo_origin TEXT NOT NULL DEFAULT ''");
+  if (!itemCols.includes("photo_source")) db.exec("ALTER TABLE items ADD COLUMN photo_source TEXT NOT NULL DEFAULT ''");
   if (!itemCols.includes("bought_at")) db.exec("ALTER TABLE items ADD COLUMN bought_at TEXT NOT NULL DEFAULT ''");
   if (!itemCols.includes("price")) db.exec("ALTER TABLE items ADD COLUMN price REAL NOT NULL DEFAULT 0");
   if (!itemCols.includes("renew_at")) db.exec("ALTER TABLE items ADD COLUMN renew_at TEXT NOT NULL DEFAULT ''");
@@ -192,6 +199,7 @@ export type Item = {
   id: number; code: string; name: string; description: string;
   category: string; qty: number; unit: string; status: string;
   restock: number; min_qty: number; photo: string; photo_credit: string;
+  photo_origin: "" | "photo" | "illustration"; photo_source: string;
   bought_at: string; price: number; renew_at: string;
   barcode: string; lot_id: number | null; created_at: string; updated_at: string;
 };

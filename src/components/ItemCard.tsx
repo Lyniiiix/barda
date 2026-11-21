@@ -17,7 +17,7 @@ export default function ItemCard({
   return (
     <Link className="card tap" href={`/objets/${i.code}`}>
       <div className="with-avatar">
-        <ItemAvatar code={i.code} photo={i.photo} category={i.category} />
+        <ItemAvatar code={i.code} photo={i.photo} category={i.category} origin={i.photo_origin} />
         <div>
           <div className="card-title">
             <span className="name">{i.name}</span>

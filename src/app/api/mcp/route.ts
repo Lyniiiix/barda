@@ -26,7 +26,7 @@ function authorised(req: Request): boolean {
   return given.length > 0 && given === expected;
 }
 
-function handle(msg: Rpc): unknown {
+async function handle(msg: Rpc): Promise<unknown> {
   const { id, method, params } = msg;
 
   switch (method) {
@@ -53,7 +53,8 @@ function handle(msg: Rpc): unknown {
       const args = (params?.arguments as Record<string, unknown>) ?? {};
       if (!name) return err(id, -32602, "nom d'outil manquant");
       try {
-        const result = callTool(name, args);
+        // Certains outils vont chercher sur le réseau (une image) : on attend leur réponse.
+        const result = await callTool(name, args);
         return ok(id, {
           content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
           // Une erreur métier (code inconnu…) se signale ici, pas en erreur JSON-RPC.
@@ -85,11 +86,11 @@ export async function POST(req: Request) {
   }
 
   const messages: Rpc[] = Array.isArray(body) ? (body as Rpc[]) : [body as Rpc];
-  const replies = messages
+  const replies = await Promise.all(messages
     .filter((msg) => msg && typeof msg === "object")
     // Une notification n'a pas d'id et n'attend pas de réponse.
     .filter((msg) => msg.id !== undefined && msg.id !== null)
-    .map(handle);
+    .map(handle));
 
   if (replies.length === 0) return new Response(null, { status: 202 });
   return NextResponse.json(Array.isArray(body) ? replies : replies[0]);

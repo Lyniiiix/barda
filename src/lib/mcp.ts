@@ -3,6 +3,7 @@ import * as q from "./queries";
 import * as m from "./mutations";
 import * as docs from "./docs";
 import { LOT_KINDS } from "./constants";
+import { PhotoError, fetchImage, prepareImage, storePhoto } from "./photos";
 
 /**
  * Outils exposés à Claude. Volontairement sans suppression : un modèle peut se
@@ -38,7 +39,8 @@ const brief = (i: q.ItemRow) => ({
   prix: i.price || undefined,
   renouvellement: i.renew_at || undefined,
   documents: docs.countDocs(i.code) || undefined,
-  photo: i.photo ? true : undefined,
+  // « photo » : l'objet réel ; « illustration » : une image trouvée ; « inconnue » : posée avant que ça se note.
+  photo: i.photo ? (i.photo_origin || "inconnue") : undefined,
   lot: i.lot_name ? { code: i.lot_code, nom: i.lot_name } : null,
   projets: i.projects ? i.projects.split(" · ") : [],
 });
@@ -142,6 +144,13 @@ export const TOOLS: Tool[] = [
       if (!item) return { erreur: `Aucun objet avec le code ${a.code}.` };
       return {
         ...brief(item),
+        photo: item.photo
+          ? {
+              origine: item.photo_origin || "inconnue",
+              source: item.photo_source || undefined,
+              credit: item.photo_credit || undefined,
+            }
+          : undefined,
         documents: docs.listDocs(item.code).map((d) => ({
           nature: d.kind, titre: d.label, adresse: d.url || undefined,
         })),
@@ -304,6 +313,58 @@ export const TOOLS: Tool[] = [
       if (!/^https?:\/\//i.test(String(a.adresse))) return { erreur: "adresse http(s) attendue" };
       const id = docs.addLink(code, String(a.titre ?? "Lien"), String(a.adresse));
       return { id, message: "Lien attaché." };
+    },
+  },
+  {
+    name: "objet_photo_definir",
+    description:
+      "Donne une image à un objet à partir de son adresse. Le serveur la télécharge, la réduit " +
+      "à 1024 px et la garde avec l'objet : elle reste visible sans réseau. jpeg, png ou webp ; " +
+      "l'adresse doit mener à l'image elle-même, pas à la page qui la contient. Remplace l'image " +
+      "existante, sauf une vraie photo de l'objet (origine photo, ou inconnue pour les anciennes) : " +
+      "celle-là ne se remplace qu'avec `forcer`.",
+    inputSchema: obj({
+      code: str("Code de l'objet (I…)."),
+      url: str("Adresse http(s) de l'image."),
+      origine: {
+        type: "string", enum: ["illustration", "photo"],
+        description: "illustration (par défaut) : une image trouvée, au plus près de l'objet mais pas " +
+          "lui, signalée par un badge dans l'app. photo : une photo de l'objet réel.",
+      },
+      credit: str("Auteur et licence à afficher sous l'image, ex. « J. Dupont, CC BY-SA 4.0, Wikimedia Commons »."),
+      forcer: { type: "boolean", description: "Remplacer même une vraie photo de l'objet. Seulement si on te l'a demandé." },
+    }, ["code", "url"]),
+    handler: async (a) => {
+      const code = String(a.code).toUpperCase();
+      const item = q.getItemByCode(code);
+      if (!item) return { erreur: `Aucun objet avec le code ${a.code}.` };
+      const origin = a.origine === undefined ? "illustration" : String(a.origine);
+      if (origin !== "illustration" && origin !== "photo") {
+        return { erreur: "origine attendue : illustration ou photo." };
+      }
+      if (item.photo && item.photo_origin !== "illustration" && a.forcer !== true) {
+        return {
+          erreur: `${item.name} a déjà une ${item.photo_origin === "photo" ? "vraie photo" : "photo d'origine inconnue"}. ` +
+            "Ne la remplacer qu'avec forcer: true, et seulement si on te l'a demandé.",
+        };
+      }
+
+      const url = String(a.url);
+      try {
+        const img = await prepareImage(await fetchImage(url));
+        await storePhoto(code, img.buf, img.ext, {
+          origin, source: url, credit: a.credit === undefined ? "" : String(a.credit).slice(0, 120),
+        });
+        return {
+          code,
+          message: `Image enregistrée pour « ${item.name} » (${origin}, ${img.width} × ${img.height} px, ` +
+            `${Math.round(img.buf.length / 1024)} Ko).`,
+          remplace: item.photo ? item.photo_origin || "inconnue" : undefined,
+        };
+      } catch (e) {
+        if (e instanceof PhotoError) return { erreur: `Image refusée : ${e.message}.` };
+        throw e;
+      }
     },
   },
   {

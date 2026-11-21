@@ -120,10 +120,14 @@ export function setRestock(code: string, on: boolean): boolean {
   return true;
 }
 
-export function setPhoto(code: string, file: string, credit = ""): boolean {
+export type PhotoMeta = { origin: "photo" | "illustration"; credit?: string; source?: string };
+
+export function setPhoto(code: string, file: string, meta: PhotoMeta): boolean {
   if (itemId(code) === null) return false;
-  db.prepare("UPDATE items SET photo = ?, photo_credit = ?, updated_at = ? WHERE code = ?")
-    .run(file, credit, now(), code);
+  db.prepare(`
+    UPDATE items SET photo = ?, photo_credit = ?, photo_origin = ?, photo_source = ?, updated_at = ?
+    WHERE code = ?
+  `).run(file, meta.credit ?? "", meta.origin, meta.source ?? "", now(), code);
   return true;
 }
 

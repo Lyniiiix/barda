@@ -17,6 +17,11 @@ import { statusTone } from "@/components/ItemCard";
 
 export const dynamic = "force-dynamic";
 
+/** Le site d'où vient une illustration, sans le chemin à rallonge. */
+function sourceHost(url: string): string {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; }
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ code: string }> }) {
   const item = getItemByCode((await params).code.toUpperCase());
   return { title: item?.name ?? "Objet" };
@@ -34,7 +39,8 @@ export default async function Objet({ params }: { params: Promise<{ code: string
       <Link className="back" href="/objets"><ChevronLeft size={16} aria-hidden />Objets</Link>
 
       <div className="topbar">
-        <ItemAvatar code={item.code} photo={item.photo} category={item.category} size={64} />
+        <ItemAvatar code={item.code} photo={item.photo} category={item.category}
+                    origin={item.photo_origin} size={64} />
         <div style={{ minWidth: 0 }}>
           <h1>{item.name}</h1>
           <div className="sub code">{item.code}</div>
@@ -98,6 +104,14 @@ export default async function Objet({ params }: { params: Promise<{ code: string
           <div className="card">
             <div className="section-title" style={{ marginTop: 0 }}>Photo</div>
             <PhotoPicker code={item.code} name={item.name} hasPhoto={!!item.photo} />
+            {item.photo && item.photo_origin === "illustration" && (
+              <p className="small muted" style={{ marginBottom: 0 }}>
+                Illustration, pas la photo de cet objet
+                {sourceHost(item.photo_source) && (
+                  <> · <a href={item.photo_source} target="_blank" rel="noreferrer">{sourceHost(item.photo_source)}</a></>
+                )}
+              </p>
+            )}
             {item.photo_credit && <p className="small muted" style={{ marginBottom: 0 }}>{item.photo_credit}</p>}
           </div>
 

@@ -35,7 +35,7 @@ export default function Courses() {
         {items.map((i) => (
           <div className="card" key={i.code}>
             <div className="with-avatar">
-              <ItemAvatar code={i.code} photo={i.photo} category={i.category} />
+              <ItemAvatar code={i.code} photo={i.photo} category={i.category} origin={i.photo_origin} />
               <div>
                 <div className="card-title">
                   <Link className="name" href={`/objets/${i.code}`}>{i.name}</Link>

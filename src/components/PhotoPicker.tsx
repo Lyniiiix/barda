@@ -49,8 +49,11 @@ export default function PhotoPicker({
     }
   };
 
-  /** Réduit avant l'envoi : on ne fait pas transiter 4 Mo depuis un téléphone en 4G. */
-  const fromFile = async (file: File | Blob) => {
+  /**
+   * Réduit avant l'envoi : on ne fait pas transiter 4 Mo depuis un téléphone en 4G.
+   * `origine` dit si c'est l'objet réel (appareil photo) ou une image trouvée (collage).
+   */
+  const fromFile = async (file: File | Blob, origine: "photo" | "illustration") => {
     setBusy(true);
     setMsg("Réduction…");
     try {
@@ -60,7 +63,7 @@ export default function PhotoPicker({
       canvas.width = Math.round(bitmap.width * ratio);
       canvas.height = Math.round(bitmap.height * ratio);
       canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
-      await send({ photo: canvas.toDataURL("image/jpeg", 0.75) }, "Envoi…");
+      await send({ photo: canvas.toDataURL("image/jpeg", 0.75), origine }, "Envoi…");
     } catch (e) {
       done(false, `Échec : ${e instanceof Error ? e.message : String(e)}`);
     } finally {
@@ -75,7 +78,7 @@ export default function PhotoPicker({
       const items = await navigator.clipboard.read();
       for (const item of items) {
         const type = item.types.find((t) => t.startsWith("image/"));
-        if (type) { await fromFile(await item.getType(type)); return; }
+        if (type) { await fromFile(await item.getType(type), "illustration"); return; }
         if (item.types.includes("text/plain")) {
           const text = (await (await item.getType("text/plain")).text()).trim();
           if (/^https?:\/\//.test(text)) { await send({ url: text }, "Récupération…"); return; }
@@ -98,7 +101,7 @@ export default function PhotoPicker({
   return (
     <div>
       <input ref={input} type="file" accept="image/*" capture="environment" hidden
-             onChange={(e) => { const f = e.target.files?.[0]; if (f) void fromFile(f); }} />
+             onChange={(e) => { const f = e.target.files?.[0]; if (f) void fromFile(f, "photo"); }} />
 
       <div className="row wrap">
         <button className="btn sm" onClick={() => input.current?.click()} disabled={busy}>

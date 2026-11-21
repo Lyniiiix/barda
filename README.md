@@ -78,6 +78,13 @@ Pourquoi pas de récupération automatique : mesuré avant d'écrire la moindre 
 répond juste sur le générique (perceuse, multimètre) mais « tresse à dessouder » renvoie le dieu
 égyptien Seth, et scraper une boutique casse en silence. **Une photo fausse est pire qu'une icône.**
 
+**Photo ou illustration.** Chaque image dit d'où elle vient. Ce qui sort de l'appareil photo est
+une *photo* : l'objet réel. Ce qui est collé, récupéré par une adresse, suggéré ou posé par le MCP
+est une *illustration* : au plus près de l'objet, mais pas lui. Les illustrations portent un petit
+badge, et la fiche garde le site d'où elles viennent. Une image récupérée par son adresse est
+téléchargée, vérifiée (jpeg, png ou webp, 12 Mo au plus), réduite à 1024 px et réencodée côté
+serveur, ce qui en retire aussi les métadonnées. Le serveur refuse les adresses du réseau privé.
+
 Chaque objet porte aussi des documents : **un PDF déposé** ou **un lien**. Les deux existent, mais
 un lien ne s'ouvre pas sans réseau ; pour du matériel qui part loin, c'est le fichier qui compte.
 
@@ -226,6 +233,7 @@ claude mcp add --transport http barda https://barda.example.com/api/mcp \
 | `projet_besoins` | ce qu'il faut pour un projet, **groupé par lot**, donc quoi embarquer |
 | `objet_ajouter` · `objet_modifier` | création et modification partielle |
 | `objet_ranger` · `stock_ajuster` · `stock_reappro` | changer de lot, décompter, racheter |
+| `objet_photo_definir` | donner une image à un objet par son adresse : téléchargée et gardée, marquée *illustration* par défaut ; une vraie photo ne se remplace qu'avec `forcer` |
 | `objet_document_lier` · `a_racheter_lister` | notices et liste de courses |
 | `lot_creer` · `lot_modifier` | nouveau contenant, ou changer le nom, le type, l'emplacement ou la description d'un lot |
 | `projet_creer` | nouveaux projets |
@@ -240,8 +248,10 @@ npm install
 npm run dev     # http://localhost:3210, mot de passe « barda » hors production
 ```
 
-Node ≥ 24 obligatoire. Base **SQLite** par `node:sqlite` : aucune dépendance native, aucun ORM,
-le schéma est en haut de `src/lib/db.ts` et se crée tout seul au démarrage. Pour travailler sur
+Node ≥ 24 obligatoire. Base **SQLite** par `node:sqlite` : aucun ORM, le schéma est en haut de
+`src/lib/db.ts` et se crée tout seul au démarrage. Seule dépendance native : `sharp`, déjà
+embarqué par Next.js, pour réduire les images récupérées par leur adresse ; ses binaires sont
+précompilés, rien à installer. Pour travailler sur
 des données d'exemple : `BARDA_DEMO=1 BARDA_DB=/tmp/demo.db npm run dev`.
 
 ## La DA
