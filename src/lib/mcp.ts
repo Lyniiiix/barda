@@ -284,16 +284,27 @@ export const TOOLS: Tool[] = [
     name: "stock_reappro",
     description:
       "Réapprovisionnement : fixe la nouvelle quantité et retire l'objet de la liste de courses. " +
-      "À utiliser quand la commande est arrivée, plutôt que `stock_ajuster`.",
+      "À utiliser quand la commande est arrivée, plutôt que `stock_ajuster`. Une date de " +
+      "renouvellement passée est effacée : en fixer une nouvelle avec `objet_modifier` si besoin.",
     inputSchema: obj({
       code: str("Code de l'objet (I…)."),
       quantite: num("Quantité désormais en stock."),
     }, ["code", "quantite"]),
     handler: (a) => {
-      const qty = m.restock(String(a.code).toUpperCase(), Number(a.quantite));
-      return qty === null
-        ? { erreur: `Aucun objet avec le code ${a.code}.` }
-        : { quantite: qty, message: `Réappro à ${qty}, retiré de la liste de courses.` };
+      const code = String(a.code).toUpperCase();
+      const avant = q.getItemByCode(code);
+      const qty = m.restock(code, Number(a.quantite));
+      const item = q.getItemByCode(code);
+      if (qty === null || !avant || !item) return { erreur: `Aucun objet avec le code ${a.code}.` };
+      // Une quantité nulle ou encore sous le seuil laisse l'objet sur la liste : le dire.
+      const raison = q.restockReason(item);
+      return {
+        quantite: qty,
+        message: raison
+          ? `Réappro à ${qty}, mais toujours sur la liste de courses : ${raison}.`
+          : `Réappro à ${qty}, retiré de la liste de courses.`,
+        renouvellement_efface: avant.renew_at && !item.renew_at ? avant.renew_at : undefined,
+      };
     },
   },
   {
