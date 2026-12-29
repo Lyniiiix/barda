@@ -14,7 +14,7 @@ export default function Erreur({ reset }: { error: Error; reset: () => void }) {
         <span>
           {demo
             ? "Rien ne s'enregistre ici : installe Barda chez toi pour garder tes changements."
-            : "Rien n'a été modifié. Si l'erreur revient, le journal du serveur en donne la cause."}
+            : "Recharge la page pour voir ce qui a été enregistré. Si l'erreur revient, le journal du serveur en donne la cause."}
         </span>
         <div className="row" style={{ marginTop: 6 }}>
           <button className="btn sm" onClick={reset}>Réessayer</button>
