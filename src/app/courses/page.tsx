@@ -26,8 +26,9 @@ export default function Courses() {
       {items.length === 0 && (
         <div className="card empty" style={{ maxWidth: 640 }}>
           <ShoppingCart size={26} strokeWidth={1.6} aria-hidden />
-          Rien pour l&apos;instant. Un objet arrive ici quand tu le marques « à racheter »,
-          quand sa quantité tombe à zéro, quand il passe sous son seuil, ou s&apos;il est porté manquant.
+          Un objet arrive ici quand tu le marques « à racheter », quand sa quantité tombe à zéro,
+          quand il passe sous son seuil, s&apos;il est porté manquant, ou quand sa date de
+          renouvellement est passée.
         </div>
       )}
 

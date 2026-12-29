@@ -23,12 +23,13 @@ export default function ItemCard({
             <span className="name">{i.name}</span>
             <span style={{ marginLeft: "auto" }} />
             {i.a_racheter ? (
-              <span className="chip warn" title="à racheter"><ShoppingCart size={13} strokeWidth={2.2} aria-hidden /></span>
+              <span className="chip warn" title="à racheter"><ShoppingCart size={13} strokeWidth={2.2} aria-hidden /><span className="sr-only">à racheter</span></span>
             ) : null}
             {i.status !== "ok" && <span className={`chip ${statusTone(i.status)}`}>{i.status}</span>}
           </div>
-          <div className="card-sub">
-            <span className="meta" style={{ color: "var(--fg-2)", fontWeight: 550 }}>
+          <div className="card-sub fixed-code">
+            <span className="metas">
+            <span className="meta qty">
               {fmtQty(i.qty)} {i.unit}
             </span>
             {!hide.includes("lot") && (
@@ -43,7 +44,8 @@ export default function ItemCard({
                 {i.projects}
               </span>
             )}
-            <span className="code" style={{ marginLeft: "auto" }}>{i.code}</span>
+            </span>
+            <span className="code">{i.code}</span>
           </div>
           {desc && i.description && <div className="card-desc">{i.description.slice(0, 120)}</div>}
         </div>

@@ -53,13 +53,13 @@ export default function LabelButton({ code, name, sub = "", lastPrinted = null }
       setBasket(r.total);
       setMsg(
         target === "relais"
-          ? "Confiée au Mac — elle sortira au prochain relevé du relais."
+          ? "Confiée au Mac : elle sortira au prochain relevé du relais."
           : r.deja
             ? `Déjà dans la file (${r.total} étiquette${r.total > 1 ? "s" : ""} au total).`
-            : `Ajoutée à la file — ${r.total} étiquette${r.total > 1 ? "s" : ""} en attente.`,
+            : `Ajoutée à la file : ${r.total} étiquette${r.total > 1 ? "s" : ""} en attente.`,
       );
     } catch (e) {
-      setMsg(`Échec : ${e instanceof Error ? e.message : String(e)}`);
+      setMsg(`Étiquette non ajoutée : ${e instanceof Error ? e.message : String(e)}`);
     } finally {
       setBusy(false);
     }
@@ -82,7 +82,7 @@ export default function LabelButton({ code, name, sub = "", lastPrinted = null }
   return (
     <div className="card">
       <div className="row" style={{ marginBottom: 12 }}>
-        <span className="section-title" style={{ margin: 0 }}><Tag size={14} aria-hidden />Étiquette</span>
+        <span role="heading" aria-level={2} className="section-title" style={{ margin: 0 }}><Tag size={14} aria-hidden />Étiquette</span>
         {lastPrinted && (
           <span className="chip ok" style={{ marginLeft: "auto" }}>
             <Check size={13} strokeWidth={2.4} aria-hidden />imprimée le {new Date(lastPrinted).toLocaleDateString("fr-FR")}
@@ -121,10 +121,10 @@ export default function LabelButton({ code, name, sub = "", lastPrinted = null }
 
       <button className="btn primary wide" onClick={() => addToBasket("file")} disabled={busy}
               style={{ marginTop: 14 }}>
-        {busy ? "…" : <><Plus size={18} strokeWidth={2.2} aria-hidden />Ajouter à la file</>}
+        {busy ? "Ajout à la file…" : <><Plus size={18} strokeWidth={2.2} aria-hidden />Ajouter à la file</>}
       </button>
 
-      <div className="row" style={{ marginTop: 8 }}>
+      <div className="pair" style={{ marginTop: 8 }}>
         {kind !== "aucun" && (
           <button className="btn wide" onClick={printNow} disabled={busy}><Printer size={16} aria-hidden />Imprimer maintenant</button>
         )}

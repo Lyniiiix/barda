@@ -22,7 +22,7 @@ export default function Projets() {
           {projects.length === 0 ? (
             <div className="card empty">
               <Target size={26} strokeWidth={1.6} aria-hidden />
-              Aucun projet. « Support CAN », « Voiture »…
+              Aucun projet. Crée le premier pour savoir quels lots embarquer.
             </div>
           ) : (
             <div className="cards">
@@ -45,7 +45,7 @@ export default function Projets() {
         </div>
 
         <form action={createProject} className="card">
-          <div className="section-title" style={{ marginTop: 0 }}>Nouveau projet</div>
+          <div role="heading" aria-level={2} className="section-title" style={{ marginTop: 0 }}>Nouveau projet</div>
           <div className="field">
             <label>Nom</label>
             <input name="name" placeholder="Voiture enfant, support CAN…" required />

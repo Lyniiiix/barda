@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
-  ChevronRight, CircleAlert, Package, Plus, Printer, ScanQrCode, Search, Settings, ShoppingCart,
-  Target, Wrench,
+  ChevronRight, CircleAlert, Package, Plus, Printer, ScanQrCode, Search, Settings, Wrench,
 } from "lucide-react";
 import { listItems, listLots, stats } from "@/lib/queries";
 import { countLabels } from "@/lib/print";
@@ -9,6 +8,8 @@ import ItemCard from "@/components/ItemCard";
 import Wordmark from "@/components/Wordmark";
 
 export const dynamic = "force-dynamic";
+
+const pl = (n: number) => (n > 1 ? "s" : "");
 
 export default function Home() {
   const st = stats();
@@ -30,20 +31,23 @@ export default function Home() {
 
       <form action="/objets" className="search">
         <Search size={18} strokeWidth={2} aria-hidden />
-        <input name="q" placeholder="Chercher un objet…" autoComplete="off" enterKeyHint="search" />
+        <input name="q" placeholder="Chercher un objet…" aria-label="Chercher un objet" autoComplete="off" enterKeyHint="search" />
       </form>
 
-      <div className="cards dense" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", marginBottom: 14 }}>
-        <Link className="stat" href="/objets"><Wrench className="ico" size={18} aria-hidden /><b>{st.items}</b><span>objets</span></Link>
-        <Link className="stat" href="/lots"><Package className="ico" size={18} aria-hidden /><b>{st.lots}</b><span>lots</span></Link>
-        <Link className="stat" href="/projets"><Target className="ico" size={18} aria-hidden /><b>{st.projects}</b><span>projets</span></Link>
-        <Link className="stat" href="/courses"><ShoppingCart className="ico" size={18} aria-hidden /><b>{st.aRacheter}</b><span>à racheter</span></Link>
-      </div>
-
-      <div className="actions" style={{ marginBottom: 16 }}>
+      {/* Le geste d'abord : au téléphone, on ouvre Barda pour scanner. */}
+      <div className="actions" style={{ marginBottom: 14 }}>
         <Link className="btn primary" href="/scan"><ScanQrCode size={19} strokeWidth={2} aria-hidden />Scanner</Link>
         <Link className="btn" href="/objets/nouveau"><Plus size={19} strokeWidth={2} aria-hidden />Nouvel objet</Link>
       </div>
+
+      {/* Les comptes de l'inventaire sur une ligne. Seul « à racheter » demande
+          quelque chose : il prend la couleur d'alerte quand il n'est pas à zéro. */}
+      <nav className="tally" aria-label="Inventaire en chiffres">
+        <Link href="/objets"><b>{st.items}</b><span>objet{pl(st.items)}</span></Link>
+        <Link href="/lots"><b>{st.lots}</b><span>lot{pl(st.lots)}</span></Link>
+        <Link href="/projets"><b>{st.projects}</b><span>projet{pl(st.projects)}</span></Link>
+        <Link href="/courses" className={st.aRacheter > 0 ? "due" : undefined}><b>{st.aRacheter}</b><span>à racheter</span></Link>
+      </nav>
 
       {enFile > 0 && (
         <Link className="card tap accent" href="/impression">
@@ -73,14 +77,14 @@ export default function Home() {
 
       <div className="split">
         <section>
-          <div className="section-title">
+          <div role="heading" aria-level={2} className="section-title">
             Derniers objets
             <Link className="more" href="/objets">Tout voir</Link>
           </div>
           {recents.length === 0 ? (
             <div className="card empty">
               <Wrench size={26} strokeWidth={1.6} aria-hidden />
-              Rien pour l&apos;instant.
+              Aucun objet dans l&apos;inventaire.
               <Link className="btn sm primary" href="/objets/nouveau"><Plus size={15} aria-hidden />Ajouter un premier objet</Link>
             </div>
           ) : (
@@ -92,7 +96,7 @@ export default function Home() {
 
         {lots.length > 0 && (
           <section>
-            <div className="section-title">
+            <div role="heading" aria-level={2} className="section-title">
               Lots
               <Link className="more" href="/lots">Tout voir</Link>
             </div>

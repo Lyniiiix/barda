@@ -16,7 +16,7 @@ export default async function ModifierObjet({ params }: { params: Promise<{ code
   return (
     <>
       <Link className="back" href={`/objets/${item.code}`}><ChevronLeft size={16} aria-hidden />{item.name}</Link>
-      <div className="topbar"><h1>Modifier</h1></div>
+      <div className="topbar"><h1>Modifier l&apos;objet</h1></div>
 
       <ItemForm
         action={updateItem}

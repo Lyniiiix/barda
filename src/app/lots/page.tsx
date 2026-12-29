@@ -51,7 +51,7 @@ export default function Lots() {
         </div>
 
         <form action={createLot} className="card">
-          <div className="section-title" style={{ marginTop: 0 }}>Nouveau lot</div>
+          <div role="heading" aria-level={2} className="section-title" style={{ marginTop: 0 }}>Nouveau lot</div>
           <div className="field">
             <label>Nom (vide = Lot {lots.length + 1})</label>
             <input name="name" placeholder={`Lot ${lots.length + 1}`} />
@@ -60,7 +60,7 @@ export default function Lots() {
             <div className="field">
               <label>Type</label>
               <select name="kind" defaultValue="">
-                <option value="">—</option>
+                <option value="">Non précisé</option>
                 {LOT_KINDS.map((k) => <option key={k} value={k}>{k}</option>)}
               </select>
             </div>

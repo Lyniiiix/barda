@@ -52,8 +52,8 @@ export default function PrintNow({ total }: { total: number }) {
     const n = sorties(res.done);
     setMsg(
       res.error
-        ? `Arrêté après ${n} étiquette${n > 1 ? "s" : ""} sur ${total} — ${res.error}. Le reste est toujours dans la file.`
-        : `${n} étiquette${n > 1 ? "s" : ""} imprimée${n > 1 ? "s" : ""} ✓`,
+        ? `Arrêté après ${n} étiquette${n > 1 ? "s" : ""} sur ${total} : ${res.error}. Le reste est toujours dans la file.`
+        : `${n} étiquette${n > 1 ? "s" : ""} imprimée${n > 1 ? "s" : ""}.`,
     );
     setState("prêt");
     router.refresh();

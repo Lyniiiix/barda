@@ -49,7 +49,7 @@ export default function ItemForm({
       <div className="field">
         <label>Catégorie</label>
         <select name="category" defaultValue={item?.category ?? ""}>
-          <option value="">—</option>
+          <option value="">Non précisée</option>
           {cats.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
       </div>
@@ -58,7 +58,7 @@ export default function ItemForm({
         <div className="field">
           <label>Lot</label>
           <select name="lot" defaultValue={item?.lot_code ?? defaultLot}>
-            <option value="">— sans lot —</option>
+            <option value="">Sans lot</option>
             {lots.map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}
           </select>
         </div>

@@ -56,7 +56,8 @@ Deux choses différentes, volontairement séparées :
 La page `/courses` rassemble tout ce qui est à reprendre. Un objet y arrive de cinq façons :
 coché à la main, **quantité tombée à zéro**, **passé sous son seuil**, porté manquant, ou
 **date de renouvellement passée** (une trousse de secours, un extincteur). Chaque ligne dit
-*pourquoi*, et « Racheté » remet le stock et sort l'objet de la liste.
+*pourquoi*, et « Racheté » remet le stock et sort l'objet de la liste. Si la date de
+renouvellement était passée, elle est effacée : à toi d'en remettre une pour la prochaine fois.
 
 Le **seuil** (`min_qty`) évite d'avoir à y penser : trois rouleaux d'étain avec un seuil à 1, et
 l'étain remonte tout seul le jour où il n'en reste qu'un. À 0, pas de seuil : c'est le défaut,

@@ -102,7 +102,7 @@ export default async function Objet({ params }: { params: Promise<{ code: string
           </div>
 
           <div className="card">
-            <div className="section-title" style={{ marginTop: 0 }}>Photo</div>
+            <div role="heading" aria-level={2} className="section-title" style={{ marginTop: 0 }}>Photo</div>
             <PhotoPicker code={item.code} name={item.name} hasPhoto={!!item.photo} />
             {item.photo && item.photo_origin === "illustration" && (
               <p className="small muted" style={{ marginBottom: 0 }}>

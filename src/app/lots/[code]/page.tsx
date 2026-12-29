@@ -43,12 +43,12 @@ export default async function LotDetail({ params }: { params: Promise<{ code: st
 
           <div className="actions">
             <Link className="btn primary" href={`/scan?lot=${lot.code}`}><ScanQrCode size={18} aria-hidden />Ranger ici</Link>
-            <Link className="btn" href={`/objets/nouveau?lot=${lot.code}`}><Plus size={18} aria-hidden />Objet</Link>
+            <Link className="btn" href={`/objets/nouveau?lot=${lot.code}`}><Plus size={18} aria-hidden />Nouvel objet</Link>
           </div>
 
-          <div className="section-title" style={{ marginBottom: 0 }}>{items.length} objet{items.length > 1 ? "s" : ""}</div>
+          <div role="heading" aria-level={2} className="section-title" style={{ marginBottom: 0 }}>{items.length} objet{items.length > 1 ? "s" : ""}</div>
           {items.length === 0 ? (
-            <div className="card empty"><PackageOpen size={26} strokeWidth={1.6} aria-hidden />Lot vide.</div>
+            <div className="card empty"><PackageOpen size={26} strokeWidth={1.6} aria-hidden />Ce lot est vide. « Ranger ici » y met les objets que tu scannes.</div>
           ) : (
             <div className="cards">
               {items.map((i) => <ItemCard key={i.code} item={i} hide={["lot"]} />)}
@@ -62,7 +62,7 @@ export default async function LotDetail({ params }: { params: Promise<{ code: st
 
           <form action={updateLot} className="card">
             <input type="hidden" name="code" value={lot.code} />
-            <div className="section-title" style={{ marginTop: 0 }}>Modifier le lot</div>
+            <div role="heading" aria-level={2} className="section-title" style={{ marginTop: 0 }}>Modifier le lot</div>
             <div className="field">
               <label>Nom</label>
               <input name="name" defaultValue={lot.name} />
@@ -71,7 +71,7 @@ export default async function LotDetail({ params }: { params: Promise<{ code: st
               <div className="field">
                 <label>Type</label>
                 <select name="kind" defaultValue={lot.kind}>
-                  <option value="">—</option>
+                  <option value="">Non précisé</option>
                   {Array.from(new Set([...(lot.kind ? [lot.kind] : []), ...LOT_KINDS])).map((k) => (
                     <option key={k} value={k}>{k}</option>
                   ))}
@@ -86,7 +86,7 @@ export default async function LotDetail({ params }: { params: Promise<{ code: st
               <label>Description</label>
               <textarea name="description" defaultValue={lot.description} />
             </div>
-            <button className="btn primary wide" type="submit">Enregistrer</button>
+            <button className="btn primary wide" type="submit">Enregistrer le lot</button>
           </form>
 
           <form action={deleteLot}>

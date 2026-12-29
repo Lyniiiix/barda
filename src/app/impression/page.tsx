@@ -41,7 +41,7 @@ export default function Impression() {
             {total === 0 && totalRelais === 0
               ? "Rien en attente"
               : `${total} à imprimer d’ici, ${totalRelais} confiée${totalRelais > 1 ? "s" : ""} au Mac`}
-            {" · "}{imprimante.name}
+            {". Imprimante : "}{imprimante.name}
           </div>
         </div>
       </div>
@@ -70,7 +70,7 @@ export default function Impression() {
 
           {jobs.length > 0 && (
             <section>
-              <div className="section-title" style={{ marginTop: 0 }}>
+              <div role="heading" aria-level={2} className="section-title" style={{ marginTop: 0 }}>
                 À imprimer d&apos;ici · {total} étiquette{total > 1 ? "s" : ""}
               </div>
               <div className="stack" style={{ gap: 10 }}>
@@ -90,7 +90,7 @@ export default function Impression() {
 
           {relais.length > 0 && (
             <section>
-              <div className="section-title">
+              <div role="heading" aria-level={2} className="section-title">
                 Confiées au Mac · {totalRelais} étiquette{totalRelais > 1 ? "s" : ""}
               </div>
               <p className="small muted" style={{ marginTop: 0 }}>
@@ -107,7 +107,7 @@ export default function Impression() {
         {journal.length > 0 && (
           <section className="card">
             <div className="row" style={{ marginBottom: 10 }}>
-              <span className="section-title" style={{ margin: 0 }}><History size={14} aria-hidden />Journal</span>
+              <span role="heading" aria-level={2} className="section-title" style={{ margin: 0 }}><History size={14} aria-hidden />Journal</span>
               <span className="chips" style={{ marginLeft: "auto", marginTop: 0 }}>
                 <span className="chip ok">{compte["imprimé"]} imprimées</span>
                 {compte["échec"] > 0 && <span className="chip bad">{compte["échec"]} échecs</span>}

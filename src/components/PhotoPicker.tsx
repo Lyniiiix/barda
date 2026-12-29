@@ -86,7 +86,7 @@ export default function PhotoPicker({
       }
       setMsg("Rien d’exploitable dans le presse-papiers : copie l’image, pas la page.");
     } catch {
-      setMsg("Le presse-papiers est refusé ici. Utilise « Adresse » ou l’appareil photo.");
+      setMsg("Le presse-papiers est refusé ici. Utilise « Depuis un lien » ou l’appareil photo.");
     }
   };
 
@@ -105,10 +105,10 @@ export default function PhotoPicker({
 
       <div className="row wrap">
         <button className="btn sm" onClick={() => input.current?.click()} disabled={busy}>
-          <Camera size={15} aria-hidden />{hasPhoto ? "Changer" : "Photo"}
+          <Camera size={15} aria-hidden />{hasPhoto ? "Changer la photo" : "Prendre une photo"}
         </button>
         <button className="btn sm" onClick={paste} disabled={busy}><ClipboardPaste size={15} aria-hidden />Coller</button>
-        <button className="btn sm" onClick={() => setPanel(panel === "url" ? "none" : "url")}><Link2 size={15} aria-hidden />Adresse</button>
+        <button className="btn sm" onClick={() => setPanel(panel === "url" ? "none" : "url")}><Link2 size={15} aria-hidden />Depuis un lien</button>
         <button className="btn sm" onClick={search} disabled={busy}><Sparkles size={15} aria-hidden />Suggérer</button>
       </div>
 
@@ -122,7 +122,7 @@ export default function PhotoPicker({
             style={{ flex: 1, padding: "8px 11px" }}
           />
           <button className="btn sm primary" disabled={busy || !url}
-                  onClick={() => send({ url }, "Récupération…")}>OK</button>
+                  onClick={() => send({ url }, "Récupération…")}>Récupérer l’image</button>
         </div>
       )}
 
