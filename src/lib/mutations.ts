@@ -134,7 +134,8 @@ export function setPhoto(code: string, file: string, meta: PhotoMeta): boolean {
 /**
  * Réapprovisionnement : on remet du stock et on sort de la liste de courses.
  * Une date de renouvellement échue est effacée : elle vient d'être honorée, et la garder
- * laisserait l'objet sur la liste pour toujours. Une date à venir, elle, ne bouge pas.
+ * laisserait l'objet sur la liste pour toujours. Une date à venir ne bouge pas, et une
+ * quantité nulle n'efface rien : rien n'a été racheté.
  */
 export function restock(code: string, qty: number): number | null {
   const id = itemId(code);
@@ -142,10 +143,10 @@ export function restock(code: string, qty: number): number | null {
   db.prepare(`
     UPDATE items SET qty = ?, restock = 0,
                      status = CASE WHEN status = 'manquant' THEN 'ok' ELSE status END,
-                     renew_at = CASE WHEN renew_at <= date('now') THEN '' ELSE renew_at END,
+                     renew_at = CASE WHEN ? > 0 AND renew_at <= date('now') THEN '' ELSE renew_at END,
                      updated_at = ?
     WHERE code = ?
-  `).run(Math.max(0, qty), now(), code);
+  `).run(Math.max(0, qty), qty, now(), code);
   return Math.max(0, qty);
 }
 
