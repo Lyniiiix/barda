@@ -64,14 +64,13 @@ export default function Documents({ code, docs }: { code: string; docs: Doc[] })
 
   return (
     <div className="card">
-      <div className="section-title" style={{ marginTop: 0 }}>
+      <div role="heading" aria-level={2} className="section-title" style={{ marginTop: 0 }}>
         Notices et documents
       </div>
 
       {docs.length === 0 && (
         <p className="small muted" style={{ marginTop: 0 }}>
-          Rien pour l&apos;instant. Un PDF déposé ici reste lisible sans réseau — c&apos;est ce
-          qui compte en déplacement.
+          Aucune notice. Un PDF déposé ici reste lisible sans réseau, un lien non.
         </p>
       )}
 

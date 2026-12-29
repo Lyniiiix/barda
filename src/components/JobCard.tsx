@@ -34,7 +34,7 @@ export default function JobCard({ job, archive = false }: { job: Job; archive?: 
           <div className="card-title">
             {href ? <Link className="name" href={href}>{job.label}</Link> : <span className="name">{job.label}</span>}
           </div>
-          <div className="card-sub code">{job.code || "—"}</div>
+          <div className="card-sub code">{job.code || "–"}</div>
 
           <div className="chips">
             <span className={`chip ${confiee ? "warn" : ""}`}>

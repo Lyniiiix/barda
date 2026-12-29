@@ -150,7 +150,7 @@ export default function Scanner({ lots, initialLot }: { lots: Lot[]; initialLot?
       return;
     }
     if (!targetLot) {
-      setToast({ kind: "bad", text: "Choisir d'abord un lot cible." });
+      setToast({ kind: "bad", text: "Choisis d'abord le lot cible." });
       return;
     }
     try {
@@ -183,7 +183,7 @@ export default function Scanner({ lots, initialLot }: { lots: Lot[]; initialLot?
             onChange={(e) => setLot(e.target.value)}
             style={{ flex: 1, minWidth: 160, padding: "8px 11px" }}
           >
-            <option value="">— lot cible —</option>
+            <option value="">Choisir le lot cible</option>
             {lots.map((l) => <option key={l.code} value={l.code}>{l.name}</option>)}
           </select>
         )}

@@ -45,7 +45,7 @@ export default async function Objets({ searchParams }: { searchParams: Promise<R
           <div className="sub">{items.length} affiché{items.length > 1 ? "s" : ""}</div>
         </div>
         <div className="spacer" />
-        <Link className="btn primary" href="/objets/nouveau"><Plus size={18} strokeWidth={2.2} aria-hidden />Ajouter</Link>
+        <Link className="btn primary" href="/objets/nouveau"><Plus size={18} strokeWidth={2.2} aria-hidden />Nouvel objet</Link>
       </div>
 
       <form className="search" action="/objets">
@@ -53,7 +53,7 @@ export default async function Objets({ searchParams }: { searchParams: Promise<R
           <input key={k} type="hidden" name={k} value={v} />
         ))}
         <Search size={18} strokeWidth={2} aria-hidden />
-        <input name="q" defaultValue={sp.q ?? ""} placeholder="Chercher…" enterKeyHint="search" autoComplete="off" />
+        <input name="q" defaultValue={sp.q ?? ""} placeholder="Chercher un objet…" aria-label="Chercher un objet" enterKeyHint="search" autoComplete="off" />
       </form>
 
       <div className="chips scroll">
@@ -91,7 +91,7 @@ export default async function Objets({ searchParams }: { searchParams: Promise<R
       {items.length === 0 ? (
         <div className="card empty">
           <SearchX size={26} strokeWidth={1.6} aria-hidden />
-          Aucun objet ne correspond.
+          Aucun objet ne correspond à cette recherche.
         </div>
       ) : (
         <div className="cards">

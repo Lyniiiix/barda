@@ -10,11 +10,11 @@ export default function Erreur({ reset }: { error: Error; reset: () => void }) {
     <div className="card" style={{ maxWidth: 560 }}>
       <div className="empty">
         <TriangleAlert size={28} strokeWidth={1.75} aria-hidden />
-        <b style={{ color: "var(--fg)" }}>{demo ? "Cette démo est en lecture seule" : "Ça n'a pas abouti"}</b>
+        <b style={{ color: "var(--fg)" }}>{demo ? "Cette démo est en lecture seule" : "L'action n'a pas abouti"}</b>
         <span>
           {demo
-            ? "Rien ne s'enregistre ici : installe Barda chez toi pour l'utiliser pour de vrai."
-            : "Réessaie. Si ça recommence, le journal du serveur dit pourquoi."}
+            ? "Rien ne s'enregistre ici : installe Barda chez toi pour garder tes changements."
+            : "Rien n'a été modifié. Si l'erreur revient, le journal du serveur en donne la cause."}
         </span>
         <div className="row" style={{ marginTop: 6 }}>
           <button className="btn sm" onClick={reset}>Réessayer</button>

@@ -44,7 +44,7 @@ export default async function ProjetDetail({ params }: { params: Promise<{ code:
 
           {byLot.size > 0 && (
             <div className="card accent">
-              <div className="section-title" style={{ marginTop: 0 }}>À embarquer</div>
+              <div role="heading" aria-level={2} className="section-title" style={{ marginTop: 0 }}>À embarquer</div>
               <div className="chips" style={{ marginTop: 0 }}>
                 {[...byLot.values()].map((g) => (
                   g.code
@@ -57,7 +57,7 @@ export default async function ProjetDetail({ params }: { params: Promise<{ code:
 
           {[...byLot.values()].map((g) => (
             <section key={g.code ?? "none"}>
-              <div className="section-title"><Package size={14} aria-hidden />{g.name}</div>
+              <div role="heading" aria-level={2} className="section-title"><Package size={14} aria-hidden />{g.name}</div>
               <div className="cards">
                 {g.items.map((i) => <ItemCard key={i.code} item={i} hide={["lot", "projects"]} />)}
               </div>
@@ -66,7 +66,7 @@ export default async function ProjetDetail({ params }: { params: Promise<{ code:
 
           {items.length === 0 && (
             <div className="card empty">
-              Aucun objet rattaché. Ouvrir un objet, « Modifier », puis cocher ce projet.
+              Aucun objet rattaché. Ouvre un objet, « Modifier », puis coche ce projet.
             </div>
           )}
         </div>
@@ -74,7 +74,7 @@ export default async function ProjetDetail({ params }: { params: Promise<{ code:
         <div className="stack">
           <form action={updateProject} className="card">
             <input type="hidden" name="code" value={p.code} />
-            <div className="section-title" style={{ marginTop: 0 }}>Modifier le projet</div>
+            <div role="heading" aria-level={2} className="section-title" style={{ marginTop: 0 }}>Modifier le projet</div>
             <div className="field">
               <label>Nom</label>
               <input name="name" defaultValue={p.name} />
@@ -97,7 +97,7 @@ export default async function ProjetDetail({ params }: { params: Promise<{ code:
                 <input name="color" type="color" defaultValue={p.color} style={{ height: 46, padding: 4 }} />
               </div>
             </div>
-            <button className="btn primary wide" type="submit">Enregistrer</button>
+            <button className="btn primary wide" type="submit">Enregistrer le projet</button>
           </form>
 
           <form action={deleteProject}>
