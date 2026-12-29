@@ -15,12 +15,12 @@
     "@zxing/browser": "0.2.1",
     "@zxing/library": "^0.23.0",
     "lucide-react": "1.67.0",
-    "next": "15.5.25",
+    "next": "15.5.31",
     "qrcode": "1.5.4",
     "react": "19.2.8",
     "react-dom": "19.2.8",
     "server-only": "^0.0.1",
-    "sharp": "0.35.4"
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
